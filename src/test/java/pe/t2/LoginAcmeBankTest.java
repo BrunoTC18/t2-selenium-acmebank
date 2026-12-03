@@ -3,6 +3,7 @@ package pe.t2;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -35,5 +36,15 @@ public class LoginAcmeBankTest {
     @Test
     void paginaLoginCargaCorrectamente() {
         Assertions.assertEquals("ACME Bank - Login", driver.getTitle());
+    }
+
+    @Test
+    void escenario1_loginExitoso() {
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        Assertions.assertEquals("Bienvenido, admin", mensaje);
     }
 }
