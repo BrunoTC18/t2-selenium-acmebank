@@ -28,7 +28,7 @@ public class LoginAcmeBankTest {
         // 5. Implicit wait de 10 segundos
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-        // 6. Navegar a la página del ejercicio
+        // 6. Navegar a la pÃ¡gina del ejercicio
         String url = Paths.get("login_acmebank.html").toAbsolutePath().toUri().toString();
         driver.get(url);
     }
@@ -46,5 +46,24 @@ public class LoginAcmeBankTest {
 
         String mensaje = driver.findElement(By.id("mensaje")).getText();
         Assertions.assertEquals("Bienvenido, admin", mensaje);
+    }
+
+    @Test
+    void escenario2_credencialesInvalidas() {
+        driver.findElement(By.id("username"))
+                .sendKeys("usuarioIncorrecto");
+
+        driver.findElement(By.id("password"))
+                .sendKeys("claveIncorrecta");
+
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje"))
+                .getText();
+
+        Assertions.assertEquals(
+                "Credenciales inválidas",
+                mensaje
+        );
     }
 }
